@@ -362,83 +362,37 @@ export default function ConsultationForm({ currentLang, dir }: ConsultationFormP
                 </form>
               </motion.div>
             ) : (
-              /* High engagement Success & matching result console visual module */
+              /* Success screen panel */
               <motion.div
                 key="form-success"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="space-y-8 py-4 text-center"
+                className="space-y-8 py-6 text-center"
               >
                 <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-100/80 text-emerald-600 flex items-center justify-center mx-auto shadow-md">
                   <Check className="w-8 h-8 stroke-[3]" />
                 </div>
 
-                <div className="space-y-3" style={{ textAlign: dir === 'rtl' ? 'right' : undefined }}>
-                  <h3 className="font-display font-black text-2xl text-slate-900">
-                    {currentLang === 'zh' ? '提交成功' : 'Submission Successful'}
+                <div className="space-y-4" style={{ textAlign: dir === 'rtl' ? 'right' : undefined }}>
+                  <h3 className="font-display font-black text-2xl sm:text-3xl text-slate-900">
+                    {currentLang === 'zh' ? '提交成功' : currentLang === 'ar' ? 'تم التقديم بنجاح' : currentLang === 'ru' ? 'Успешно отправлено' : currentLang === 'es' ? 'Presentación Exitosa' : currentLang === 'id' ? 'Berhasil Dikirim' : 'Submission Successful'}
                   </h3>
-                  <p className="text-slate-500 text-sm leading-relaxed max-w-xl mx-auto font-sans">
+                  <p className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-xl mx-auto font-sans">
                     {currentLang === 'zh'
-                      ? '资料提交成功，我们将尽快联系您，需要紧急协助，请用“WhatsApp快速联系”'
-                      : 'Submission successful. We will contact you as soon as possible. For urgent assistance, please use "Quick Chat via WhatsApp".'}
+                      ? '资料提交成功，我们将在48小时内联系您，如果需要紧急协助，请用‘WhatsApp快速联系’'
+                      : currentLang === 'ar'
+                      ? 'تم تقديم الطلب بنجاح. وسنتواصل معك خلال 48 ساعة. للمساعدة العاجلة، يرجى استخدام "تواصل سريع عبر واتساب".'
+                      : currentLang === 'ru'
+                      ? 'Отправка успешна. Мы свяжемся с вами в течение 48 часов. Для срочной помощи используйте «Быстрый чат в WhatsApp».'
+                      : currentLang === 'es'
+                      ? 'Envío exitoso. Nos pondremos en contacto contigo dentro de las 48 horas. Para asistencia urgente, utiliza "Chat rápido por WhatsApp".'
+                      : currentLang === 'id'
+                      ? 'Laporan berhasil dikirim. Kami akan menghubungi Anda dalam waktu 48 jam. Untuk bantuan darurat, silakan gunakan "Hubungi Lewat WhatsApp".'
+                      : 'Submission successful. We will contact you within 48 hours. For urgent assistance, please use "Quick Chat via WhatsApp".'}
                   </p>
                 </div>
 
-                {/* Simulated Verification Companion profile card block */}
-                {matchedCompanion && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                    className="max-w-md mx-auto bg-white/70 backdrop-blur-md p-6 rounded-3xl border border-white/80 shadow-xl space-y-4 text-left relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 p-2.5 bg-gradient-to-r from-cyan-500 to-emerald-500 text-white rounded-bl-xl text-[9px] font-mono tracking-wider font-bold uppercase flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3" /> {currentLang === 'zh' ? '最佳推荐人选' : currentLang === 'ar' ? 'البديل الأمثل' : currentLang === 'ru' ? 'Лучший кандидат' : currentLang === 'es' ? 'Acompañante Óptimo' : currentLang === 'id' ? 'Pencocokan Terbaik' : 'Optimal Match'}
-                    </div>
-
-                    <div className="flex items-center gap-4" style={{ flexDirection: dir === 'rtl' ? 'row-reverse' : 'row' }}>
-                      <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200/50 flex items-center justify-center text-3xl shadow-sm">
-                        {matchedCompanion.avatar}
-                      </div>
-                      <div className="space-y-1" style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
-                        <h4 className="font-display font-medium text-sm sm:text-base text-slate-800 flex items-center gap-1.5" style={{ flexDirection: dir === 'rtl' ? 'row-reverse' : 'row' }}>
-                          <span>{matchedCompanion.name}</span>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-100/80 text-emerald-800">★ {matchedCompanion.rating}</span>
-                        </h4>
-                        <p className="text-[11px] font-medium text-slate-400 font-sans" style={{ direction: 'ltr' }}>
-                          📍 {currentLang === 'zh' ? '提供专属陪诊服务' : currentLang === 'ar' ? 'دعم مستهدف لـ' : currentLang === 'ru' ? 'Адресная помощь в г.' : currentLang === 'es' ? 'Soporte Específico para' : currentLang === 'id' ? 'Dukungan Khusus untuk' : 'Targeted Support for'} {form.destinationCity || 'Target City'}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Vouched companion specifics details */}
-                    <div className="pt-3 border-t border-slate-200/50 space-y-2 text-xs" style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
-                      <p className="font-sans text-slate-650">
-                        <strong className="text-slate-800">{currentLang === 'zh' ? '服务语言' : currentLang === 'ar' ? 'اللغات' : currentLang === 'ru' ? 'Языки' : currentLang === 'es' ? 'Idiomas' : currentLang === 'id' ? 'Bahasa' : 'Languages'}: </strong> {matchedCompanion.languages.join(', ')}
-                      </p>
-                      <p className="font-sans text-slate-650">
-                        <strong className="text-slate-800">{currentLang === 'zh' ? '擅长科室' : currentLang === 'ar' ? 'المهارات السريرية' : currentLang === 'ru' ? 'Специализация' : currentLang === 'es' ? 'Especialidad Clínica' : currentLang === 'id' ? 'Keahlian Klinis' : 'Clinic Skills'}: </strong> {matchedCompanion.spec}
-                      </p>
-                      <p className="font-sans text-slate-650">
-                        <strong className="text-slate-800">{currentLang === 'zh' ? '从业背景' : currentLang === 'ar' ? 'الخبرة والخلفية' : currentLang === 'ru' ? 'Опыт работы' : currentLang === 'es' ? 'Experiencia laboral' : currentLang === 'id' ? 'Latar Belakang' : 'Background'}: </strong> {matchedCompanion.experience}
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl bg-cyan-50/40 border border-cyan-100/30 p-3 flex items-center gap-2.5" style={{ flexDirection: dir === 'rtl' ? 'row-reverse' : 'row' }}>
-                      <UserCheck className="w-4 h-4 text-cyan-600 flex-shrink-0" />
-                      <span className="text-[11px] font-medium text-cyan-900 font-sans" style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
-                        {currentLang === 'zh' ? '该实名认证陪诊员已就位，随时准备为您提供服务。' : 'This certified companion is on call and ready to assist you.'}
-                      </span>
-                    </div>
-
-                  </motion.div>
-                )}
-
-                <p className="text-xs font-mono text-slate-400 italic pt-2">
-                  {t.successWait}
-                </p>
-
-                <div className="pt-2">
+                <div className="pt-4">
                   <button
                     id="form-reset-btn"
                     onClick={() => {
@@ -453,9 +407,9 @@ export default function ConsultationForm({ currentLang, dir }: ConsultationFormP
                         contactValue: '',
                       });
                     }}
-                    className="text-xs font-semibold text-slate-500 hover:text-cyan-600 underline font-sans cursor-pointer"
+                    className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/15 active:scale-[0.98] transition-all text-sm font-sans cursor-pointer inline-flex items-center gap-2"
                   >
-                    {currentLang === 'zh' ? '再次提交匹配需求' : currentLang === 'ar' ? 'إرسال طلب توفيق آخر' : currentLang === 'ru' ? 'Отправить новый запрос' : currentLang === 'es' ? 'Enviar otra solicitud' : currentLang === 'id' ? 'Kirim permohonan baru' : 'Submit another match request'}
+                    <span>{currentLang === 'zh' ? '返回首页' : currentLang === 'ar' ? 'العودة إلى الصفحة الرئيسية' : currentLang === 'ru' ? 'Вернуться на главную' : currentLang === 'es' ? 'Volver al inicio' : currentLang === 'id' ? 'Kembali ke Beranda' : 'Go Back to Home'}</span>
                   </button>
                 </div>
               </motion.div>
