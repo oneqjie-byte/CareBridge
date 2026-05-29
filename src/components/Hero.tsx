@@ -119,17 +119,21 @@ export default function Hero({ currentLang, dir }: HeroProps) {
             {/* Direct Multi-Choice CTA buttons */}
             <div className={`flex flex-col sm:flex-row gap-4 justify-center lg:justify-start ${dir === 'rtl' ? 'lg:justify-end' : ''} pt-3`}>
               <a
-                href="#form"
+                href="https://tally.so/r/VL4Rey"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/20 active:scale-[0.98] transition-all text-center flex items-center justify-center gap-2"
               >
                 <span>{t.ctaPrimary.replace(' &rarr;', '').replace('&rarr;', '')}</span>
                 <span className="font-mono text-lg">&rarr;</span>
               </a>
               <a
-                href="#form"
-                className="px-8 py-4 bg-white/60 backdrop-blur-md border border-slate-200 hover:bg-white text-slate-700 font-semibold rounded-xl transition-all shadow-sm text-center"
+                href="https://wa.me/message/4IP2WCSZR6HIK1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-4 text-emerald-700 bg-emerald-50/70 border border-emerald-200/40 hover:bg-emerald-100/40 font-semibold rounded-xl transition-all shadow-sm text-center flex items-center justify-center gap-2"
               >
-                {t.ctaSecondary}
+                Quick Chat via WhatsApp
               </a>
             </div>
 

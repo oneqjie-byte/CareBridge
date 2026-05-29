@@ -50,7 +50,7 @@ export default function PainPoints({ currentLang, dir }: PainPointsProps) {
           <p className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
             <span>{t.title}</span>
             <br className="hidden sm:block" />
-            <span className="bg-gradient-to-r from-teal-600 to-indigo-600 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-500 to-emerald-500 bg-clip-text text-transparent">
               {t.accent}
             </span>
           </p>
@@ -85,8 +85,8 @@ export default function PainPoints({ currentLang, dir }: PainPointsProps) {
 
         {/* Highlight Empathy Anchor Panel */}
         <div className="mt-14 p-6 rounded-[22px] bg-white/50 backdrop-blur-md border border-white/80 shadow-md text-center">
-          <p className="text-sm font-medium text-slate-700 font-sans">
-            🏥 <strong className="text-cyan-950 font-semibold">{t.empathy}</strong>
+          <p className="text-slate-700">
+            <strong className="text-cyan-950 font-display font-normal text-xl">{t.empathy}</strong>
           </p>
         </div>
 

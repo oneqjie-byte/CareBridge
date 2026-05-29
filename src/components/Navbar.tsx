@@ -114,7 +114,9 @@ export default function Navbar({ currentLang, setLang, dir }: NavbarProps) {
 
             {/* Desktop Quick CTA */}
             <a
-              href="#form"
+              href="https://tally.so/r/VL4Rey"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 rounded-xl shadow-md shadow-cyan-500/10 hover:shadow-cyan-500/25 active:scale-[0.98] transition-all"
             >
               {t.cta}
@@ -213,7 +215,9 @@ export default function Navbar({ currentLang, setLang, dir }: NavbarProps) {
               
               <div className="pt-4 border-t border-slate-100">
                 <a
-                  href="#form"
+                  href="https://tally.so/r/VL4Rey"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
                   className="block w-full text-center px-4 py-3 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-cyan-500 to-emerald-500 shadow-lg shadow-cyan-500/10"
                 >

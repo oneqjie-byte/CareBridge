@@ -98,7 +98,6 @@ export default function ConsultationForm({ currentLang, dir }: ConsultationFormP
     const newErrors: Partial<FormState> = {};
     if (!form.name.trim()) newErrors.name = 'Required';
     if (!form.preferredLanguage.trim()) newErrors.preferredLanguage = 'Required';
-    if (!form.destinationCity.trim()) newErrors.destinationCity = 'Required';
     if (!form.contactValue.trim()) newErrors.contactValue = 'Required';
 
     setErrors(newErrors);
@@ -117,6 +116,31 @@ export default function ConsultationForm({ currentLang, dir }: ConsultationFormP
     if (!validate()) return;
 
     startTransition(async () => {
+      // Netlify Form Submission
+      try {
+        const encode = (data: Record<string, string>) => {
+          return Object.keys(data)
+            .map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
+            .join('&');
+        };
+
+        await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: encode({
+            'form-name': 'consultation',
+            name: form.name,
+            country: form.country || '',
+            preferredLanguage: form.preferredLanguage,
+            destinationCity: form.destinationCity || '',
+            contactType: form.contactType,
+            contactValue: form.contactValue,
+          }),
+        });
+      } catch (error) {
+        console.error('Netlify Form submission failed:', error);
+      }
+
       // Slower simulated dispatch animation for realism
       await new Promise((resolve) => setTimeout(resolve, 1800));
 
@@ -180,7 +204,15 @@ export default function ConsultationForm({ currentLang, dir }: ConsultationFormP
                 </div>
 
                 {/* Secure Form Body */}
-                <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <form 
+                  onSubmit={handleSubmit} 
+                  name="consultation" 
+                  data-netlify="true" 
+                  data-netlify-honeypot="bot-field"
+                  className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2"
+                >
+                  <input type="hidden" name="form-name" value="consultation" />
+                  <input type="hidden" name="bot-field" />
                   
                   {/* Name field */}
                   <div className="flex flex-col space-y-1.5" style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
@@ -232,33 +264,25 @@ export default function ConsultationForm({ currentLang, dir }: ConsultationFormP
 
                   {/* Destination City */}
                   <div className="flex flex-col space-y-1.5" style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
-                    <label className="text-xs font-semibold text-slate-700 tracking-wide font-sans">{t.labelCity} *</label>
+                    <label className="text-xs font-semibold text-slate-700 tracking-wide font-sans">
+                      {t.labelCity} {currentLang === 'zh' ? '(可选)' : '(Optional)'}
+                    </label>
                     <div className="relative">
                       <input
                         id="form-city-input"
                         type="text"
+                        name="destinationCity"
                         value={form.destinationCity}
                         onChange={(e) => handleInputChange('destinationCity', e.target.value)}
                         placeholder={t.placeholderCity}
-                        className={`w-full px-4 py-3 rounded-xl border ${errors.destinationCity ? 'border-rose-400 focus:ring-rose-250' : 'border-slate-200/80 focus:border-cyan-500 focus:ring-cyan-100'} bg-white/40 focus:bg-white focus:ring-4 text-sm font-medium text-slate-800 transition-all font-sans outline-none`}
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200/80 focus:border-cyan-500 focus:ring-cyan-100 bg-white/40 focus:bg-white focus:ring-4 text-sm font-medium text-slate-800 transition-all font-sans outline-none"
                         dir="auto"
                       />
-                      {errors.destinationCity && <AlertCircle className="absolute right-3 top-3.5 w-4.5 h-4.5 text-rose-500" />}
                     </div>
                   </div>
 
                   {/* Medical need details */}
-                  <div className="md:col-span-2 flex flex-col space-y-1.5" style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
-                    <label className="text-xs font-semibold text-slate-700 tracking-wide font-sans">{t.labelNeed}</label>
-                    <textarea
-                      id="form-need-input"
-                      rows={3}
-                      value={form.medicalNeed}
-                      onChange={(e) => handleInputChange('medicalNeed', e.target.value)}
-                      placeholder={t.placeholderNeed}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200/80 bg-white/40 focus:bg-white focus:ring-4 focus:ring-cyan-100 focus:border-cyan-500 text-sm font-medium text-slate-800 transition-all font-sans outline-none resize-none"
-                      dir="auto"
-                    />
+                  <div className="hidden" style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
                   </div>
 
                   {/* Contact Type selector tabs */}
@@ -306,6 +330,7 @@ export default function ConsultationForm({ currentLang, dir }: ConsultationFormP
                       id="form-submit-btn"
                       type="submit"
                       disabled={isPending}
+                      data-netlify="true"
                       className="flex-1 px-8 py-4 bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/10 hover:shadow-cyan-500/20 active:scale-[0.98] transition-all text-center flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
                     >
                       {isPending ? (
@@ -318,7 +343,7 @@ export default function ConsultationForm({ currentLang, dir }: ConsultationFormP
                         </span>
                       ) : (
                         <span className="flex items-center gap-1">
-                          <span dangerouslySetInnerHTML={{ __html: t.submitBtn }} />
+                          <span>Quick Contact</span>
                         </span>
                       )}
                     </button>
@@ -350,10 +375,12 @@ export default function ConsultationForm({ currentLang, dir }: ConsultationFormP
 
                 <div className="space-y-3" style={{ textAlign: dir === 'rtl' ? 'right' : undefined }}>
                   <h3 className="font-display font-black text-2xl text-slate-900">
-                    {t.successHeader}
+                    {currentLang === 'zh' ? '提交成功' : 'Submission Successful'}
                   </h3>
                   <p className="text-slate-500 text-sm leading-relaxed max-w-xl mx-auto font-sans">
-                    {t.successIntro}
+                    {currentLang === 'zh'
+                      ? '资料提交成功，我们将尽快联系您，需要紧急协助，请用“WhatsApp快速联系”'
+                      : 'Submission successful. We will contact you as soon as possible. For urgent assistance, please use "Quick Chat via WhatsApp".'}
                   </p>
                 </div>
 
@@ -400,7 +427,7 @@ export default function ConsultationForm({ currentLang, dir }: ConsultationFormP
                     <div className="rounded-xl bg-cyan-50/40 border border-cyan-100/30 p-3 flex items-center gap-2.5" style={{ flexDirection: dir === 'rtl' ? 'row-reverse' : 'row' }}>
                       <UserCheck className="w-4 h-4 text-cyan-600 flex-shrink-0" />
                       <span className="text-[11px] font-medium text-cyan-900 font-sans" style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
-                        {currentLang === 'zh' ? '该实名认证陪诊员已就位，并已提前知悉您的就诊需求：' : currentLang === 'ar' ? 'هذا المرافق المعتمد جاهز ومطلع مسبقًا على:' : currentLang === 'ru' ? 'Этот сертифицированный гид на связи и проинформирован о:' : currentLang === 'es' ? 'Este acompañante certificado está disponible y sobre avisado sobre:' : currentLang === 'id' ? 'Pendamping resmi ini siap bertugas dan telah mengetahui keluhan Anda:' : 'This certified companion is on call and pre-alerted about:'} &quot;{form.medicalNeed || 'General checkup'}&quot;.
+                        {currentLang === 'zh' ? '该实名认证陪诊员已就位，随时准备为您提供服务。' : 'This certified companion is on call and ready to assist you.'}
                       </span>
                     </div>
 
